@@ -23,8 +23,8 @@
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^1.17.0",
     "morgan": "^1.10.0",
-    "node-cron": "^3.0.3",
-    "nodemailer": "^6.9.13",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^9.0.3",
     "pg": "^8.12.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
@@ -55,5 +55,8 @@
   "jest": {
     "testEnvironment": "node",
     "testTimeout": 20000
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true
   }
 }
