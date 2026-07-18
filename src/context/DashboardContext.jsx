@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const DashboardContext = createContext();
 
-const API_URL = 'http://localhost:5001/api/v1';
+const API_URL = '/api';
 
 function getToken() {
   return localStorage.getItem('et_token');

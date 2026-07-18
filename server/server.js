@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 5001;
 const JWT_SECRET = process.env.JWT_SECRET || 'expenses_tracker_secret_key_2026';
 
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: true, // Allow all origins in local dev; Vercel handles CORS via serverless functions
   credentials: true
 }));
 app.use(express.json());
