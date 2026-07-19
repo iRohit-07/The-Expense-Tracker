@@ -1,12 +1,10 @@
-﻿import React from 'react';
-import { LayoutDashboard, Wallet, CreditCard, BarChart3, Settings, TrendingUp, X, Sun, Moon, Bell, LogOut } from 'lucide-react';
+import React from 'react';
+import { LayoutDashboard, Wallet, CreditCard, BarChart3, Settings, TrendingUp, X, Sun, Moon, Bell } from 'lucide-react';
 import { useDashboard } from '../context/DashboardContext';
-import { useAuth } from '../context/AuthContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 export default function Sidebar({ isOpen, onClose }) {
   const { darkMode, setDarkMode } = useDashboard();
-  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -19,9 +17,7 @@ export default function Sidebar({ isOpen, onClose }) {
   ];
 
   const handleNavigate = (path) => { navigate(path); onClose(); };
-  const handleLogout   = () => { logout(); navigate('/login', { replace: true }); };
 
-  /* active classes change by theme */
   const activeClass = darkMode
     ? 'bg-gradient-to-r from-purple-900/50 to-violet-900/30 text-purple-300 shadow-sm border-l-2 border-purple-400'
     : 'bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 shadow-sm border-l-2 border-emerald-500';
@@ -30,8 +26,8 @@ export default function Sidebar({ isOpen, onClose }) {
     ? 'text-slate-400 hover:bg-purple-900/20 hover:text-purple-300'
     : 'text-slate-500 hover:bg-emerald-50/70 hover:text-emerald-700';
 
-  const NavItems = ({ mobile = false }) => (
-    <nav className={`flex-1 p-4 space-y-1 overflow-y-auto ${mobile ? '' : ''}`}>
+  const NavItems = () => (
+    <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
       {menus.map((menu) => {
         const Icon = menu.icon;
         const isActive = location.pathname === menu.path ||
@@ -51,33 +47,6 @@ export default function Sidebar({ isOpen, onClose }) {
         );
       })}
     </nav>
-  );
-
-  /* Bottom user panel */
-  const UserPanel = () => (
-    <div className={`p-4 border-t ${darkMode ? 'border-purple-900/40' : 'border-emerald-100'}`}>
-      <div className="flex items-center gap-3 px-2 py-2">
-        <div className={`h-9 w-9 rounded-xl flex items-center justify-center font-bold text-white text-xs flex-shrink-0
-          ${darkMode
-            ? 'bg-gradient-to-tr from-purple-600 to-violet-500 shadow-md shadow-purple-500/20'
-            : 'bg-gradient-to-tr from-emerald-500 to-teal-400 shadow-md shadow-emerald-500/20'
-          }`}
-        >
-          {user?.initials || 'RK'}
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-slate-800 dark:text-white truncate">{user?.name || 'User'}</p>
-          <p className="text-xs text-slate-400 truncate">{user?.email || ''}</p>
-        </div>
-        <button
-          onClick={handleLogout}
-          title="Sign out"
-          className={`p-1.5 rounded-lg transition-colors ${darkMode ? 'text-purple-400/60 hover:text-rose-400 hover:bg-rose-900/20' : 'text-slate-400 hover:text-rose-500 hover:bg-rose-50'}`}
-        >
-          <LogOut className="w-4 h-4" />
-        </button>
-      </div>
-    </div>
   );
 
   return (
@@ -107,7 +76,6 @@ export default function Sidebar({ isOpen, onClose }) {
         </div>
 
         <NavItems />
-        <UserPanel />
       </aside>
 
       {/* ── Mobile Drawer ── */}
@@ -183,8 +151,7 @@ export default function Sidebar({ isOpen, onClose }) {
               </button>
             </div>
 
-            <NavItems mobile />
-            <UserPanel />
+            <NavItems />
           </aside>
         </div>
       )}

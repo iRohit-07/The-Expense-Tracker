@@ -2,20 +2,6 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const DashboardContext = createContext();
 
-const API_URL = '/api';
-
-function getToken() {
-  return localStorage.getItem('et_token');
-}
-
-function authHeaders() {
-  const token = getToken();
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-  };
-}
-
 const initialTransactions = [
   { id: '1', type: 'income', category: 'Salary', description: 'Monthly Tech Salary', amount: 5000, date: '2026-06-01', status: 'Completed' },
   { id: '2', type: 'expense', category: 'Food', description: 'Groceries Swiggy', amount: 150, date: '2026-06-03', status: 'Completed' },
@@ -32,178 +18,55 @@ export function DashboardProvider({ children }) {
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [typeFilter, setTypeFilter] = useState('All');
   const [isLoading, setIsLoading] = useState(true);
-  const [usingServer, setUsingServer] = useState(false);
 
-  // Load settings & transactions on mount
+  // Load from localStorage on mount
   useEffect(() => {
-    async function loadData() {
-      try {
-        const token = getToken();
-        if (!token) {
-          // No token – load from localStorage
-          throw new Error('No auth token');
-        }
+    try {
+      const localTxs = localStorage.getItem('fintech_txs');
+      setTransactions(localTxs ? JSON.parse(localTxs) : initialTransactions);
+      if (!localTxs) localStorage.setItem('fintech_txs', JSON.stringify(initialTransactions));
 
-        const [txResponse, settingsResponse] = await Promise.all([
-          fetch(`${API_URL}/transactions`, { headers: authHeaders() }),
-          fetch(`${API_URL}/settings`, { headers: authHeaders() }),
-        ]);
+      const localDark = localStorage.getItem('fintech_dark');
+      if (localDark) setDarkModeState(JSON.parse(localDark));
 
-        if (!txResponse.ok) throw new Error('Failed to fetch transactions');
-        if (!settingsResponse.ok) throw new Error('Failed to fetch settings');
-
-        const txData = await txResponse.json();
-        const settingsData = await settingsResponse.json();
-
-        setTransactions(txData);
-        if (settingsData.dark_mode !== undefined) {
-          setDarkModeState(settingsData.dark_mode === 'true');
-        }
-        if (settingsData.budget_goal !== undefined) {
-          setBudgetGoalState(parseFloat(settingsData.budget_goal) || 2000);
-        }
-        setUsingServer(true);
-      } catch (err) {
-        console.warn('Backend unreachable or not authenticated. Using localStorage fallback:', err.message);
-        setUsingServer(false);
-
-        try {
-          const localTxs = localStorage.getItem('fintech_txs');
-          setTransactions(localTxs ? JSON.parse(localTxs) : initialTransactions);
-          if (!localTxs) localStorage.setItem('fintech_txs', JSON.stringify(initialTransactions));
-
-          const localDark = localStorage.getItem('fintech_dark');
-          if (localDark) setDarkModeState(JSON.parse(localDark));
-
-          const localBudget = localStorage.getItem('fintech_budget');
-          if (localBudget) setBudgetGoalState(JSON.parse(localBudget));
-        } catch (storageErr) {
-          console.error('LocalStorage read error:', storageErr);
-          setTransactions(initialTransactions);
-        }
-      } finally {
-        setIsLoading(false);
-      }
+      const localBudget = localStorage.getItem('fintech_budget');
+      if (localBudget) setBudgetGoalState(JSON.parse(localBudget));
+    } catch (err) {
+      console.error('LocalStorage read error:', err);
+      setTransactions(initialTransactions);
+    } finally {
+      setIsLoading(false);
     }
-    loadData();
   }, []);
 
-  // Re-fetch when token changes (i.e., after login)
-  useEffect(() => {
-    const handler = () => {
-      const token = getToken();
-      if (token && !usingServer) {
-        setIsLoading(true);
-        fetch(`${API_URL}/transactions`, { headers: authHeaders() })
-          .then(r => r.ok ? r.json() : Promise.reject('fetch failed'))
-          .then(data => {
-            setTransactions(data);
-            setUsingServer(true);
-            setIsLoading(false);
-          })
-          .catch(() => setIsLoading(false));
-      }
-    };
-    window.addEventListener('storage', handler);
-    return () => window.removeEventListener('storage', handler);
-  }, [usingServer]);
-
   // CRUD Methods
-  const addTransaction = async (tx) => {
-    if (usingServer) {
-      try {
-        const response = await fetch(`${API_URL}/transactions`, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify(tx)
-        });
-        if (response.ok) {
-          const newTx = await response.json();
-          setTransactions(prev => [newTx, ...prev]);
-          return;
-        }
-      } catch (err) {
-        console.error('Add transaction failed:', err);
-      }
-    }
+  const addTransaction = (tx) => {
     const newTx = { ...tx, id: Date.now().toString() };
     const updated = [newTx, ...transactions];
     setTransactions(updated);
     localStorage.setItem('fintech_txs', JSON.stringify(updated));
   };
 
-  const editTransaction = async (updatedTx) => {
-    if (usingServer) {
-      try {
-        const response = await fetch(`${API_URL}/transactions/${updatedTx.id}`, {
-          method: 'PUT',
-          headers: authHeaders(),
-          body: JSON.stringify(updatedTx)
-        });
-        if (response.ok) {
-          const resultTx = await response.json();
-          setTransactions(prev => prev.map(tx => tx.id === resultTx.id ? resultTx : tx));
-          return;
-        }
-      } catch (err) {
-        console.error('Edit transaction failed:', err);
-      }
-    }
+  const editTransaction = (updatedTx) => {
     const updated = transactions.map(tx => tx.id === updatedTx.id ? updatedTx : tx);
     setTransactions(updated);
     localStorage.setItem('fintech_txs', JSON.stringify(updated));
   };
 
-  const deleteTransaction = async (id) => {
-    if (usingServer) {
-      try {
-        const response = await fetch(`${API_URL}/transactions/${id}`, {
-          method: 'DELETE',
-          headers: authHeaders()
-        });
-        if (response.ok) {
-          setTransactions(prev => prev.filter(tx => tx.id !== id));
-          return;
-        }
-      } catch (err) {
-        console.error('Delete transaction failed:', err);
-      }
-    }
+  const deleteTransaction = (id) => {
     const updated = transactions.filter(tx => tx.id !== id);
     setTransactions(updated);
     localStorage.setItem('fintech_txs', JSON.stringify(updated));
   };
 
-  const setBudgetGoal = async (val) => {
+  const setBudgetGoal = (val) => {
     setBudgetGoalState(val);
     localStorage.setItem('fintech_budget', JSON.stringify(val));
-    if (usingServer) {
-      try {
-        await fetch(`${API_URL}/settings`, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({ key: 'budget_goal', value: val })
-        });
-      } catch (err) {
-        console.error('Server error setting budget:', err);
-      }
-    }
   };
 
-  const setDarkMode = async (val) => {
+  const setDarkMode = (val) => {
     setDarkModeState(val);
     localStorage.setItem('fintech_dark', JSON.stringify(val));
-    if (usingServer) {
-      try {
-        await fetch(`${API_URL}/settings`, {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({ key: 'dark_mode', value: val })
-        });
-      } catch (err) {
-        console.error('Server error setting theme:', err);
-      }
-    }
   };
 
   // Financial calculations

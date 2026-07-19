@@ -42,7 +42,7 @@ export default function AnalyticsCharts() {
       }));
   }, [transactions]);
 
-  const cardClass = 'bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-purple-900/40 shadow-sm';
+  const cardClass = 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-emerald-100 dark:border-purple-800/50 shadow-lg';
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 my-4 sm:my-6">
@@ -50,7 +50,7 @@ export default function AnalyticsCharts() {
       <div className={`${cardClass} p-4 sm:p-6 xl:col-span-2 transition-all duration-300 hover:shadow-md hover:shadow-emerald-100 dark:hover:shadow-purple-900/20`}>
         <div className="flex items-center gap-2 mb-4">
           <div className={`w-2.5 h-2.5 rounded-full ${darkMode ? 'bg-purple-400' : 'bg-emerald-500'}`} />
-          <h4 className="text-base font-semibold text-slate-900 dark:text-white">Cash Flow Dynamics</h4>
+          <h4 className={`text-lg font-bold bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-purple-300 to-violet-300' : 'bg-gradient-to-r from-emerald-700 to-teal-500'}`}>Cash Flow Dynamics</h4>
         </div>
         <div className="h-64 sm:h-72 min-h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
@@ -111,7 +111,7 @@ export default function AnalyticsCharts() {
       <div className={`${cardClass} p-4 sm:p-6 flex flex-col transition-all duration-300 hover:shadow-md hover:shadow-emerald-100 dark:hover:shadow-purple-900/20`}>
         <div className="flex items-center gap-2 mb-4">
           <div className={`w-2.5 h-2.5 rounded-full ${darkMode ? 'bg-purple-400' : 'bg-emerald-500'}`} />
-          <h4 className="text-base font-semibold text-slate-900 dark:text-white">Expense Distribution</h4>
+          <h4 className={`text-lg font-bold bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-purple-300 to-violet-300' : 'bg-gradient-to-r from-emerald-700 to-teal-500'}`}>Expense Distribution</h4>
         </div>
         <div className="h-56 sm:h-64 flex-1 relative min-h-[200px]">
           {expenseByCategory.length > 0 ? (

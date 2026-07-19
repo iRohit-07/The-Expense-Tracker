@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useDashboard } from '../context/DashboardContext';
-import { useAuth } from '../context/AuthContext';
-import { Settings, Moon, Sun, Target, Bell, Shield, LogOut, User, Palette, Save, Check } from 'lucide-react';
+import { Settings, Moon, Sun, Target, Bell, Shield, Palette, Save, Check } from 'lucide-react';
+
 
 export default function SettingsPage() {
   const { darkMode, setDarkMode, budgetGoal, setBudgetGoal } = useDashboard();
-  const { user, logout } = useAuth();
   const [budgetInput, setBudgetInput] = useState(budgetGoal.toString());
   const [saved, setSaved] = useState(false);
+
 
   const handleSaveBudget = async () => {
     const val = parseFloat(budgetInput);
@@ -153,29 +153,6 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* Profile card */}
-      <div className={`rounded-2xl p-4 sm:p-6 text-white shadow-xl animate-[fadeIn_0.4s_ease-out_0.1s_both] ${
-        darkMode
-          ? 'bg-gradient-to-br from-purple-700 to-violet-600 shadow-purple-500/25'
-          : 'bg-gradient-to-br from-emerald-600 to-teal-500 shadow-emerald-500/25'
-      }`}>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center font-bold text-2xl shadow-inner shrink-0">
-            {user?.initials || 'RK'}
-          </div>
-          <div className="flex-1 min-w-0">
-            <h2 className="text-xl font-bold">{user?.name || 'User'}</h2>
-            <p className="text-white/70 text-sm">{user?.email || ''}</p>
-            <div className="flex items-center gap-2 mt-1.5">
-              <Shield className="w-3.5 h-3.5 text-white/80" />
-              <span className="text-xs text-white/80 font-medium">Account Verified</span>
-            </div>
-          </div>
-          <div className="p-2 bg-white/10 rounded-xl self-start">
-            <User className="w-5 h-5 text-white" />
-          </div>
-        </div>
-      </div>
 
       {/* Settings sections */}
       <div className="space-y-4">
@@ -202,20 +179,6 @@ export default function SettingsPage() {
         })}
       </div>
 
-      {/* Logout */}
-      <div className="animate-[fadeIn_0.4s_ease-out_0.35s_both]">
-        <button
-          onClick={logout}
-          className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl border-2 font-bold transition-all duration-300 group ${
-            darkMode
-              ? 'border-rose-800/60 text-rose-400 hover:bg-rose-950/30'
-              : 'border-rose-200 text-rose-600 hover:bg-rose-50'
-          }`}
-        >
-          <LogOut className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" />
-          Sign Out of Account
-        </button>
-      </div>
     </div>
   );
 }

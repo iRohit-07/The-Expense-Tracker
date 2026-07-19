@@ -1,11 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/auth/login", "destination": "/api/auth/login" },
-    { "source": "/api/auth/register", "destination": "/api/auth/register" },
-    { "source": "/api/auth/me", "destination": "/api/auth/me" },
-    { "source": "/api/transactions/:id", "destination": "/api/transactions/[id]" },
-    { "source": "/api/transactions", "destination": "/api/transactions/index" },
-    { "source": "/api/settings", "destination": "/api/settings/index" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

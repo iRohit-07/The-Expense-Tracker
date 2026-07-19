@@ -25,15 +25,15 @@ export default function DashboardPage() {
     : 'bg-emerald-50 border border-emerald-200/60 text-emerald-800 focus:ring-2 focus:ring-emerald-400';
 
   const filterBarClass = darkMode
-    ? 'bg-slate-900 border border-purple-900/40'
-    : 'bg-white border border-emerald-100';
+    ? 'bg-purple-900/30 border border-purple-800/50 backdrop-blur-md shadow-lg shadow-purple-900/20'
+    : 'bg-white/80 border border-emerald-100 backdrop-blur-md shadow-lg shadow-emerald-200/40';
 
   return (
     <div className="page-shell">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-[fadeIn_0.4s_ease-out]">
         <div className="min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-purple-400 dark:to-violet-400">
             Financial Strategy
           </h1>
           <p className={`text-sm mt-1 ${darkMode ? 'text-purple-300/70' : 'text-emerald-700/70'}`}>
@@ -54,28 +54,28 @@ export default function DashboardPage() {
           title="Liquidity Balance"
           amount={financials.totalBalance}
           icon={Wallet}
-          gradient={darkMode ? 'from-purple-950 to-violet-900' : 'from-emerald-700 to-teal-600'}
+          gradient={darkMode ? 'from-purple-600 to-indigo-600' : 'from-emerald-500 to-teal-500'}
           subtitle="Aggregated liquid cash flow"
         />
         <StatCard
           title="Income Runway"
           amount={financials.totalIncome}
           icon={ArrowUpRight}
-          gradient={darkMode ? 'from-violet-600 to-purple-500' : 'from-emerald-500 to-teal-400'}
+          gradient={darkMode ? 'from-indigo-500 to-blue-500' : 'from-teal-400 to-cyan-500'}
           subtitle="Inflow streams mapped"
         />
         <StatCard
           title="Aggregate Outflow"
           amount={financials.totalExpenses}
           icon={ArrowDownRight}
-          gradient="from-rose-600 to-pink-500"
+          gradient={darkMode ? 'from-rose-500 to-orange-500' : 'from-rose-500 to-orange-400'}
           subtitle="Discretionary & structural expenses"
         />
         <StatCard
           title="Budget Allocation"
           amount={budgetGoal}
           icon={Percent}
-          gradient={darkMode ? 'from-fuchsia-700 to-purple-600' : 'from-teal-600 to-cyan-500'}
+          gradient={darkMode ? 'from-fuchsia-600 to-pink-600' : 'from-blue-500 to-indigo-500'}
           subtitle={`Utilization: ${budgetUtilization.toFixed(1)}%`}
         />
       </div>

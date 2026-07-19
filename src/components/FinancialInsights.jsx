@@ -7,7 +7,7 @@ export default function FinancialInsights() {
   const budgetUtilization = budgetGoal > 0 ? (financials.totalExpenses / budgetGoal) * 100 : 0;
 
   const cardBorder = darkMode ? 'border-purple-900/40 hover:shadow-purple-900/20' : 'border-emerald-100 hover:shadow-emerald-100';
-  const cardClass  = `bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border shadow-sm transition-shadow hover:shadow-md ${cardBorder}`;
+  const cardClass  = `bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-4 sm:p-6 rounded-2xl border shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5 ${cardBorder}`;
   const iconColor  = darkMode ? 'text-purple-400' : 'text-emerald-600';
   const calIcon    = darkMode ? 'text-purple-400' : 'text-emerald-500';
   const divider    = darkMode ? 'border-purple-900/40' : 'border-emerald-100';
@@ -18,7 +18,7 @@ export default function FinancialInsights() {
       <div className={cardClass}>
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className={`w-5 h-5 ${darkMode ? 'text-amber-400' : 'text-amber-500'}`} />
-          <h4 className="text-base font-semibold text-slate-900 dark:text-white">Financial Intelligence</h4>
+          <h4 className={`text-lg font-bold bg-clip-text text-transparent ${darkMode ? 'bg-gradient-to-r from-amber-200 to-orange-400' : 'bg-gradient-to-r from-amber-500 to-orange-500'}`}>Financial Intelligence</h4>
         </div>
 
         {/* Savings rate bar */}
@@ -64,7 +64,7 @@ export default function FinancialInsights() {
 
       {/* Upcoming reminders */}
       <div className={cardClass}>
-        <h4 className="text-base font-semibold text-slate-900 dark:text-white mb-4">Upcoming Reminders</h4>
+        <h4 className={`text-lg font-bold bg-clip-text text-transparent mb-4 ${darkMode ? 'bg-gradient-to-r from-purple-300 to-violet-300' : 'bg-gradient-to-r from-emerald-600 to-teal-500'}`}>Upcoming Reminders</h4>
         <div className="space-y-3">
           {[
             { label: 'AWS Cloud Services Renewal', sub: 'Autopay scheduled in 4 days',   amount: '₹120.00' },
