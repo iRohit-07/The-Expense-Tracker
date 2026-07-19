@@ -55,7 +55,7 @@ export default function Sidebar({ isOpen, onClose }) {
       <aside className={`w-64 hidden md:flex flex-col shrink-0 transition-all duration-500 ease-in-out
         ${darkMode
           ? 'bg-slate-900 border-r border-purple-900/40'
-          : 'bg-white border-r border-emerald-100'
+          : 'bg-emerald-50/50 border-r border-emerald-100'
         }`}
       >
         {/* Brand */}
@@ -89,7 +89,7 @@ export default function Sidebar({ isOpen, onClose }) {
           <aside className={`relative w-[85vw] max-w-[320px] flex flex-col overflow-y-auto overflow-x-hidden shadow-2xl
             ${darkMode
               ? 'bg-slate-900 border-r border-purple-900/40'
-              : 'bg-white border-r border-emerald-100'
+              : 'bg-emerald-50 border-r border-emerald-100'
             }`}
           >
             {/* Mobile header row */}
